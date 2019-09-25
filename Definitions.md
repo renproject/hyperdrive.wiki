@@ -5,13 +5,13 @@ This page defines the core data structures and roles that exist in Hyperdrive.
 A transaction is a user-defined data structure that can be executed over some initial state to transform it into a new output state. A transaction must be executed in full, or not at all. In this way, we say that transactions are atomic.
 
 ```haskell
-execute :: Tx t => t -> State -> State
+execute :: (Tx t, State s) => t -> s -> s
 ```
 
 An ordered list of transactions can be also be executed over some initial state to transform it into a new output state. The transactions are executed sequentially, and the output state of one execution is used as the initial state for the next execution. An ordered list of transactions can be executed in concurrently if, and only if, the final output state is equal to the output state that would result from sequential execution. 
 
 ```haskell
-execute :: Tx t => [t] -> State -> State
+execute :: (Tx t, State s) => [t] -> s -> s
 execute txs initialState = foldr (\tx state -> execute tx state) initialState txs
 ```
 
