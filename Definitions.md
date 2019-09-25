@@ -21,6 +21,7 @@ It is assumed that a transaction is able to marshal/unmarshal itself to/from byt
 
 A plan is a data structure respresenting the precomputed data that is needed to execute an ordered list of transactions. The precomputed data required depends on the number of transactions, the initial state, and the secure multi-party computation algorithm.
 
+It is assumed that a plan is able to marshal/unmarshal itself to/from bytes as required by the peer-to-peer networking and persistent storage device.
 
 **State**
 
