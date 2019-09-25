@@ -8,7 +8,7 @@ A transaction is a data structure that can be executed over some initial state t
 execute :: Transaction -> State -> State
 ```
 
-Multiple transactions can be executed in parallel, on the same initial state, if and only if the output state is equal to the output state that would result from executing each transaction in sequentially.
+An ordered list of transactions can be also be executed over some initial state to transform it into a new output state. The transactions are executed sequentially, and the output state of one execution is used as the initial state for the next execution. An ordered list of transactions can be executed in concurrently if, and only if, the final output state is equal to the output state that would result from sequential execution. 
 
 ```haskell
 execute :: [Transaction] -> State -> State
