@@ -12,7 +12,7 @@ Multiple transactions can be executed in parallel, on the same initial state, if
 
 ```haskell
 execute :: [Transaction] -> State -> State
-execute txs initialState = foldr (\tx state -> execute tx initialState) initialState txs
+execute txs initialState = foldr (\tx state -> execute tx state) initialState txs
 ```
 
 **Plan**
