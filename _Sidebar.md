@@ -3,5 +3,5 @@
 - [**Consensus**](Consensus)
 - [**Execution**](Execution)
 - [**Rebasing**](Rebasing)
-- [**Fault Tolerance**](Fault Tolerance)
+- [**Fault Tolerance**](Fault_Tolerance)
 - [**Networking**](Networking)
