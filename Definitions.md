@@ -15,9 +15,12 @@ execute :: [Transaction] -> State -> State
 execute txs initialState = foldr (\tx state -> execute tx state) initialState txs
 ```
 
+It is assumed that a transaction is able to marshal/unmarshal itself to/from bytes as required by the peer-to-peer networking and persistent storage device.
+
 **Plan**
 
 A plan is a data structure respresenting the precomputed data that is needed to execute an ordered list of transactions. The precomputed data required depends on the number of transactions, the initial state, and the secure multi-party computation algorithm.
+
 
 **State**
 
