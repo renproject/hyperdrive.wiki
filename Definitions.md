@@ -2,7 +2,7 @@ This page defines the core data structures and roles that exist in Hyperdrive.
 
 **Transaction**
 
-A transaction is a data structure that can be executed over some initial state to transform it into a new output state. A transaction must be executed in full, or not at all. In this way, we say that transactions are atomic.
+A transaction is a user-defined data structure that can be executed over some initial state to transform it into a new output state. A transaction must be executed in full, or not at all. In this way, we say that transactions are atomic.
 
 ```haskell
 execute :: Tx t => t -> State -> State
@@ -15,29 +15,48 @@ execute :: Tx t => [t] -> State -> State
 execute txs initialState = foldr (\tx state -> execute tx state) initialState txs
 ```
 
-It is assumed that a transaction can be marshaled to/from bytes as required by the peer-to-peer networking and persistent storage device. No other properties or functionalities are assumed.
+It is assumed that a transaction can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. No other properties or functionalities are assumed.
 
 ```haskell
 class Tx t where
-  marshal :: t -> [Byte]
-  unmarshal :: [Byte] -> t
+  serialise :: t -> [Byte]
+  deserialise :: [Byte] -> t
 ```
 
 **Plan**
 
-A plan is a data structure respresenting the precomputed data that is needed to execute an ordered list of transactions. The precomputed data required depends on the number of transactions, the initial state, and the secure multi-party computation algorithm.
+A plan is a user-defined data structure that stores the precomputed data that is needed to execute an ordered list of transactions. The precomputed data required depends on the number of transactions, the initial state, and the secure multi-party computation algorithm.
 
-It is assumed that a plan can be marshaled to/from bytes as required by the peer-to-peer networking and persistent storage device. No other properties or functionalities are assumed.
+It is assumed that a plan can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. No other properties or functionalities are assumed.
 
 ```haskell
 class Plan p where
-  marshal :: p -> [Byte]
-  unmarshal :: p -> [Byte]
+  serialise :: p -> [Byte]
+  deserialise :: [Byte] -> p
 ```
 
 **State**
 
+A state is a user-defined data structure that is stored within a block and represents the state of the parent block after all transactions in the parent block have been executed on the state stored in the parent block.
+
+```haskell
+stateAtHeight :: Height -> State
+stateAtHeight height = execute (txsAtHeight (height-1)) (stateAtHeight (height-1))
+```
+
+In secure multi-party computations it is common that different parties will have different local states. The state stored in a block
+
+It is assumed that a state can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. No other properties or functionalities are assumed.
+
+```haskell
+class State s where
+  serialise :: s -> [Byte]
+  deserialise :: [Byte] -> s
+```
+
 **Block**
+
+
 
 **Signatory**
 
