@@ -17,7 +17,7 @@ execute txs initialState = foldr (\tx state -> execute tx state) initialState tx
 
 **Plan**
 
-A plan represents the precomputed data that is needed to apply a set of transactions to a state. The precomputed data required depends on the secure multi-party computation that is used for execution.
+A plan represents the precomputed data that is needed to execute a list of transactions. The precomputed data required depends on the number of transactions, the initial state, and the secure multi-party computation algorithm.
 
 **State**
 
