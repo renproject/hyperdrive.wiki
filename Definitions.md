@@ -2,9 +2,11 @@ This page defines the core data structures and roles that exist in Hyperdrive.
 
 **Transaction**
 
-A transaction is applied to state in order to transform it into a new state. A transaction must be applicable to all possible states. It is assumed that the transformation will be applied in full, or not at all.
+A transaction is an atomic unit of execution. The execution of a transaction requires some initial state, and produces an output state (that is `execute :: Transaction -> State -> State`). 
 
 **Plan**
+
+A plan represents the pre-processed data that is needed to apply a set of transactions to a state. The pre-processed data depends on the secure multi-party computation that is used for execution.
 
 **State**
 
