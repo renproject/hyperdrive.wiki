@@ -41,6 +41,7 @@ A state is a user-defined data structure that is stored within a block and repre
 
 ```haskell
 stateAtHeight :: Height -> State
+stateAtHeight 0      = genesisState
 stateAtHeight height = execute (txsAtHeight (height-1)) (stateAtHeight (height-1))
 ```
 
