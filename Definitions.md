@@ -10,7 +10,7 @@ execute :: Transaction -> State -> State
 
 Multiple transactions can be executed in parallel, on the same initial state, if and only if the output state is equal to the output state that would result from executing each transaction in sequentially.
 
-```
+```haskell
 execute :: [Transaction] -> State -> State
 execute txs initialState = fold initialState (.\ state, tx -> execute tx initialState)
 ```
