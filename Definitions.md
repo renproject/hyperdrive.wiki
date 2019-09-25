@@ -2,7 +2,18 @@ This page defines the core data structures and roles that exist in Hyperdrive.
 
 **Transaction**
 
-A transaction is an atomic unit of execution. The execution of a transaction requires some initial state, and produces an output state (that is `execute :: Transaction -> State -> State`). 
+A transaction is executed in order to transform an initial state into a new state. It is assumed that the execution of a transaction will happen in full, or not at all. In this sense, a transaction can be considered atomic.
+
+```haskell
+execute :: Transaction -> State -> State
+```
+
+Multiple transactions can be executed in parallel, on the same initial state, if and only if the output state is equal to the output state that would result from executing each transaction in sequentially.
+
+```
+execute :: [Transaction] -> State -> State
+execute txs initialState = fold initialState (.\ state, tx -> execute tx initialState)
+```
 
 **Plan**
 
