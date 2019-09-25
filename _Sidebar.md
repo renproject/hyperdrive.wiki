@@ -1,1 +1,7 @@
-- [*Home*](_Home)
+- [**Home**](Home)
+- [**Definitions**](Definitions)
+- [**Consensus**](Consensus)
+- [**Execution**](Execution)
+- [**Rebasing**](Rebasing)
+- [**Fault Tolerance**](Fault Tolerance)
+- [**Networking**](Networking)
