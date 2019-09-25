@@ -3,5 +3,5 @@
 - [**Consensus**](Consensus)
 - [**Execution**](Execution)
 - [**Rebasing**](Rebasing)
-- [**Fault Tolerance**](Fault+Tolerance)
 - [**Networking**](Networking)
+- [**Crashing and Recovery**](Crashing+and+Recovery)
