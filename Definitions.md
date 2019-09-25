@@ -47,10 +47,11 @@ stateAtHeight height = execute (txsAtHeight (height-1)) (stateAtHeight (height-1
 
 In secure multi-party computations it is common that different parties will have different local states. The state stored in a block
 
-It is assumed that a state can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. No other properties or functionalities are assumed.
+It is assumed that a state can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. It is assumed that a genesis state is known.
 
 ```haskell
 class State s where
+  genesisState :: s
   serialise :: s -> [Byte]
   deserialise :: [Byte] -> s
 ```
