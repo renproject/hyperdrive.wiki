@@ -1,0 +1,1 @@
+Consensus proceeds as described in [The Latest Gossip on BFT Consensus](https://arxiv.org/pdf/1807.04938.pdf).
