@@ -2,7 +2,7 @@ This page defines the core data structures and roles that exist in Hyperdrive.
 
 **Transaction**
 
-A transaction is executed in order to transform an initial state into a new state. It is assumed that the execution of a transaction will happen in full, or not at all. In this sense, a transaction can be considered atomic.
+A transaction is a data structure that can be executed over some initial state to transform it into a new output state. A transaction must be executed in full, or not at all. In this way, we say that transactions are atomic.
 
 ```haskell
 execute :: Transaction -> State -> State
