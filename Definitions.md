@@ -25,9 +25,9 @@ class Tx t where
 
 **Plan**
 
-A plan is a user-defined data structure that selects precomputed data for the execution of an ordered list of transactions over an initial state. The amount, and type, of precomputed data selected by a plan depends on the ordered list of transactions, the initial state, and the secure multi-party algorithm.
+A plan is a user-defined data structure that selects precomputed data for the execution of an ordered list of transactions over an initial state. The precomputed data that must be selected by a plan depends on the ordered list of transactions, the initial state, and the secure multi-party algorithm.
 
-Given some ordered list of transactions and initial state, there exists multiple valid plans. Similarly, one plan can be valid for different ordered lists of transactions and initial states. However, precomputed data must never be selected by multiple plans, and one plan must never be used more than once.
+Given some ordered list of transactions and initial state, there exists multiple valid plans. Similarly, one plan can be valid for multiple ordered lists of transactions and initial states. However, the same precomputed data must never be selected by multiple plans, and a plan must never be used for execution more than once.
 
 It is assumed that a plan can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. No other properties or functionalities are assumed.
 
@@ -39,7 +39,9 @@ class Plan p where
 
 **State**
 
-A state is a user-defined data structure that is stored within a block. It represents the state of the parent block after all transactions in the parent block have been executed on the state stored in that parent block.
+A state is a user-defined data structure that represents the application-specific state of the blockchain. Unlike other blockchains, Hyperdrive blocks do not store the application-specific state resulting from their own transactions. Instead, Hyperdrive blocks store the application-specific state resulting from the transactions in their parent block. This is because execution with a secure multi-party computation algorithm is interactive, and consensus on a block is not enough to know the application-specific state resulting from the transactions in that block.
+
+The state known at height *H+1* resulting from the state known at height *H* after all transactions at height *H* have been executed.
 
 ```haskell
 stateAtHeight :: Height -> State
@@ -47,9 +49,7 @@ stateAtHeight 0      = genesis
 stateAtHeight height = execute (txs (blockAtHeight (height-1))) (stateAtHeight (height-1))
 ```
 
-In secure multi-party computations it is common that different parties will have different local states. The state stored in a block
-
-It is assumed that a state can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. It is assumed that a genesis state is known.
+It is assumed that a state can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. It is also assumed that the genesis state is known and is at height *0*.
 
 ```haskell
 class State s where
