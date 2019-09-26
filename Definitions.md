@@ -46,7 +46,7 @@ The state known at height *H+1* resulting from the state known at height *H* aft
 ```haskell
 stateAtHeight :: Height -> State
 stateAtHeight 0      = genesis
-stateAtHeight height = execute (txs (blockAtHeight (height-1))) (stateAtHeight (height-1))
+stateAtHeight height = execute (txsAtHeight (height-1)) (stateAtHeight (height-1)) (planAtHeight (height-1))
 ```
 
 It is assumed that a state can be serialised to/from bytes as required by the peer-to-peer networking and persistent storage device. It is also assumed that the genesis state is known and is at height *0*.
