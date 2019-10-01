@@ -8,4 +8,11 @@ For example, an honest process could become unavailable at height *Hₚ* and not
 
 **Commit**
 
-Firstly, we define a commit *〈COMMIT, Hₚ, Roundₚ, V〉* as *〈PROPOSAL, Hₚ, Roundₚ, V, −1〉* with *2f+1〈PRECOMMIT, Hₚ, Roundₚ, id(V))〉*
+Fast forwarding requires us to define an abstract message that represents a commitment to a specific value:
+
+```
+〈COMMIT, Hₚ, Roundₚ, V〉= (〈PROPOSAL, Hₚ, Roundₚ, V, −1〉, 2f+1〈PRECOMMIT, Hₚ, Roundₚ, id(V))〉)
+```
+
+## Rebasing
+
