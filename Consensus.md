@@ -9,7 +9,7 @@ For example, an honest process could become unavailable at height `Hₚ` and not
 We introduce the case:
 
 ```
-upon〈PROPOSAL, H, Round, V, *〉and 2f+1〈PRECOMMIT, H, Round, id(V)〉while H > Hₚ do
+upon (PROPOSAL, H, Round, V, *) and 2F+1 (PRECOMMIT, H, Round, id(V)) while H > Hₚ do
   if valid(V) then
     Decisionₚ[Hₚ] = V
     Hₚ = H + 1
@@ -17,7 +17,7 @@ upon〈PROPOSAL, H, Round, V, *〉and 2f+1〈PRECOMMIT, H, Round, id(V)〉while 
     startRound 0
 ```
 
-In practice, the `<PROPOSAL, H, Round, V, *>` and `〈PRECOMMIT, H, Round, id(V)〉` messages required to trigger this case are optionally sent as part of a new `(PROPOSAL, H+1, *, *, *)` message.
+In practice, the `(PROPOSAL, H, Round, V, *)` and `(PRECOMMIT, H, Round, id(V))` messages required to trigger this case are optionally sent as part of a new `(PROPOSAL, H+1, *, *, *)` message.
 
 ## Rebasing
 
