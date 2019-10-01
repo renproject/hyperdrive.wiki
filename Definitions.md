@@ -41,7 +41,7 @@ class Plan p where
 
 A state is a user-defined data structure that represents the application-specific state of the blockchain. Unlike other blockchains, Hyperdrive blocks do not store the application-specific state resulting from the execution of their own transactions. Instead, Hyperdrive blocks store the application-specific state resulting from the execution of the transactions in their parent block. This is because secure multi-party computation execution is interactive, and so consensus on a block is not enough to know the application-specific state resulting from the transactions in that block.
 
-The state at height *H* refers to the state after execution the transactions at height *H* on the state at height *H-1*. This can be confusing, because the state at height *H* is stored in the block at height *H+1*.
+The state at height *H* refers to the state after executing the transactions at height *H* on the state at height *H-1*. This can be confusing, because the state at height *H* is stored in the block at height *H+1*.
 
 ```haskell
 stateAtHeight :: Height -> State
