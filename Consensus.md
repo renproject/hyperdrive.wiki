@@ -17,7 +17,10 @@ upon (PROPOSAL, H, Round, V, *) and 2F+1 (PRECOMMIT, H, Round, id(V)) while H > 
     startRound 0
 ```
 
-In practice, the `(PROPOSAL, H, Round, V, *)` and `(PRECOMMIT, H, Round, id(V))` messages required to trigger this case are optionally sent as part of a new `(PROPOSAL, H+N, *, *, *)` message.
+In practice, the `(PROPOSAL, H, Round, V, *)` and `(PRECOMMIT, H, Round, id(V))` messages required to trigger this case are optionally sent as part of a new `(PROPOSAL, H + N, *, *, *)` message.
 
 ## Rebasing
 
+The genesis block must be a *base* block. It contains an empty list of transactions, an empty state, and an empty plan. It must be considered finalised. It must define a set of `3F+1` signatories in its header. It is assumed that these initial signatories are trusted to bootstrap the network.
+
+Let the *base* block at height `H` be known as `BaseBlock_H`, and the latest such block be `BaseBlock_{max}`.
