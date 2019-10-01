@@ -8,13 +8,14 @@ For example, an honest process could become unavailable at height `Hₚ` and not
 
 **Commit**
 
-Fast forwarding requires us to define an abstract message that represents consensus on some value `V`. A natural definition for such a message is:
-
-```haskell
-〈COMMIT H Round V〉=〈PROPOSAL H Round V _〉&& 2f+1〈PRECOMMIT H Round (id V)〉
 ```
-
-By definition, the existence of a `COMMIT` message implies that no other value `V'` can be can be committed at height `H` and at least *2f+1* processes are at height `H' >= H`.
+upon〈PROPOSAL, H, Round, V, *〉and 2f+1〈PRECOMMIT, H, Round, id(V)〉while H > Hₚ do
+  if valid(V) then
+    Decisionₚ[Hₚ] = V
+    Hₚ ← H + 1
+    reset lockedRoundₚ, lockedValueₚ, validRoundₚ and validValueₚ to initial values and empty message log
+    startRound(0)
+```
 
 ## Rebasing
 
