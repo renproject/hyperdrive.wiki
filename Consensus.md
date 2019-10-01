@@ -21,6 +21,19 @@ In practice, the `(PROPOSAL, H, Round, V, *)` and `(PRECOMMIT, H, Round, id(V))`
 
 ## Rebasing
 
-The genesis block must be a *base* block. It contains an empty list of transactions, an empty state, and an empty plan. It must be considered finalised. It must define a set of `3F+1` signatories in its header. It is assumed that these initial signatories are trusted to bootstrap the network.
+The genesis block:
 
-Let the *base* block at height `H` be known as `BaseBlock_H`, and the latest such block be `BaseBlock_{max}`.
+- must be a base block,
+- must be considered finalised,
+- must have an empty list of transactions, an empty state, and an empty plan,
+- must have a set of `3F+1` signatories in its header,
+- must reference `0x0000000000000000000000000000000000000000000000000000000000000000` as the parent block hash, and
+- must reference `0x0000000000000000000000000000000000000000000000000000000000000000` as the base block hash.
+
+The `N`th base block:
+
+- must be a base block,
+- must have an empty list of transactions, an empty state, and an empty plan,
+- must have the set of `3F+1` signatories in its header as defined by its parent block,
+- must reference a rebase block as the parent block hash, and
+- must reference the `N-1`th base block as the base block hash.
