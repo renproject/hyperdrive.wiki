@@ -9,12 +9,12 @@ For example, an honest process could become unavailable at height `Hₚ` and not
 We introduce the case:
 
 ```haskell
-upon〈PROPOSAL, H, Round, V, *〉and 2f+1〈PRECOMMIT, H, Round, id(V)〉while H > Hₚ do
+upon〈PROPOSAL, H, Round, V, *〉&& 2f+1〈PRECOMMIT, H, Round, id(V)〉while H > Hₚ do
   if valid(V) then
     Decisionₚ[Hₚ] = V
     Hₚ ← H + 1
-    reset lockedRoundₚ, lockedValueₚ, validRoundₚ and validValueₚ to initial values and empty message log
-    startRound(0)
+    reset lockedRoundₚ lockedValueₚ validRoundₚ validValueₚ
+    startRound 0
 ```
 
 ## Rebasing
