@@ -25,7 +25,7 @@ The genesis block:
 
 - must be a base block,
 - must be considered finalised,
-- must have an empty list of transactions, an empty state, and an empty plan,
+- must have an empty list of transactions, an empty plan, and an empty state,
 - must have a set of `3F+1` signatories in its header,
 - must reference `0x0000000000000000000000000000000000000000000000000000000000000000` as the parent block hash, and
 - must reference `0x0000000000000000000000000000000000000000000000000000000000000000` as the base block hash.
@@ -33,7 +33,7 @@ The genesis block:
 The `N`th base block:
 
 - must be a base block,
-- must have an empty list of transactions, an empty state, and an empty plan,
+- must have an empty list of transactions, and an empty plan,
 - must have the set of `3F+1` signatories in its header as defined by its parent block,
 - must reference a rebase block as the parent block hash, and
 - must reference the `N-1`th base block as the base block hash.
