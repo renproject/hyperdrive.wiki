@@ -60,7 +60,7 @@ class State s where
 
 **Finality**
 
-Finality is defined as the moment at which the application-specific state is known and will not revert. The block at height *H* achieves finality when the block at height *H+1* is committed. This is also the moment when the state at height *H* achieves finality.
+Finality is defined as the moment at which the application-specific state is known and will not revert. The block at height `H` achieves finality when the block at height `H+1` is committed. This is also the moment when the state at height `H` achieves finality.
 
 **Block**
 
