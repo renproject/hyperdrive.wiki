@@ -4,14 +4,14 @@ Consensus follows the algorithm described by ["the latest gossip on BFT consensu
 
 The algorithm described by ["the latest gossip on BFT consensus"](https://arxiv.org/pdf/1807.04938.pdf) assumes that process will eventually see all messages. This allows the algorithm to restrict its cases to messages that are bound for the `H_p` (the current of the honest process). However, this is not true in practice, since honest processes may find themselves crashing unexpectedly, or on the wrong side of a network partition.
 
-For example, an honest process could become unavailable at height `H_p` and not become available again until `H_p+N`. At this point, none of the cases described by ["the latest gossip on BFT consensus"](https://arxiv.org/pdf/1807.04938.pdf) will be triggered. Ideally, such an honest process is able to fast forward to `H_p+N` without relying on other honest processes relaying all missing messages.
+For example, an honest process could become unavailable at height `H_p` and not become available again until `H_p+N`. At this point, none of the cases described by ["the latest gossip on BFT consensus"](https://arxiv.org/pdf/1807.04938.pdf) will be triggered. Ideally, such an honest process is able to fast forward to `H_p + N` without relying on other honest processes relaying all missing messages.
 
 We introduce the case:
 
 ```
-upon (PROPOSAL, H, Round, V, *) and 2F+1 (PRECOMMIT, H, Round, id(V)) while H > Hₚ do
+upon (PROPOSAL, H, Round, V, *) and 2F+1 (PRECOMMIT, H, Round, id(V)) while H > H_p do
   if valid(V) then
-    Decision_p[H_p] = V
+    Decision_p [H_p] = V
     H_p = H + 1
     reset LockedRound_p, LockedValue_p, ValidRound_p, and ValidValue_p to initial values and empty message log
     startRound 0
