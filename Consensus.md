@@ -6,9 +6,9 @@ The algorithm described by ["the latest gossip on BFT consensus"](https://arxiv.
 
 For example, an honest process could become unavailable at height `Hₚ` and not become available again until `Hₚ+N`. At this point, none of the cases described by ["the latest gossip on BFT consensus"](https://arxiv.org/pdf/1807.04938.pdf) will be triggered. Ideally, such an honest process is able to fast forward to `Hₚ+N` without relying on other honest processes relaying all missing messages.
 
-**Commit**
+We introduce the case:
 
-```
+```haskell
 upon〈PROPOSAL, H, Round, V, *〉and 2f+1〈PRECOMMIT, H, Round, id(V)〉while H > Hₚ do
   if valid(V) then
     Decisionₚ[Hₚ] = V
