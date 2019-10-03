@@ -2,6 +2,5 @@
 - [**Definitions**](Definitions)
 - [**Consensus**](Consensus)
 - [**Execution**](Execution)
-- [**Rebasing**](Rebasing)
 - [**Networking**](Networking)
 - [**Crashing and Recovery**](Crashing+and+Recovery)
