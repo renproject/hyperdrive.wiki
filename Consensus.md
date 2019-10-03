@@ -21,6 +21,20 @@ In practice, the `(PROPOSAL, H, Round, V, *)` and `(PRECOMMIT, H, Round, id(V))`
 
 ## Rebasing
 
+Rebasing is used to change the signatories that are responsible for maintaining consensus.
+
+**Block kinds**
+
+There are three kinds of blocks: standard blocks, rebase blocks, and base blocks. All block headers must reference the latest base block, and the genesis block must be a base block.
+
+*Standard blocks* do not define signatories in their headers. They contain transactions, the previous state, and an execution plan. The parent block of a standard block must not be a rebase block.
+
+*Rebase blocks* define signatories in their headers. These signatories are considered proposals for who should become responsible for maintaining consensus. They contain transactions, the previous state, and an execution plan. The parent block of a rebase block must be standard block.
+
+*Base blocks* define the same signatories in their headers as the previous rebase block. Base block finalise the signatories proposed by the previous rebase block and, after commitment, the new signatories become responsible for maintaining consensus on all future blocks up to, and including, the next base block. The parent block of a base block must be a rebase block (with the exception of the genesis block).
+
+**Rules**
+
 The genesis block:
 
 - is always finalised,
