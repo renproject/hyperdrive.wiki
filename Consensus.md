@@ -21,39 +21,33 @@ In practice, the `(PROPOSAL, H, Round, V, *)` and `(PRECOMMIT, H, Round, id(V))`
 
 ## Rebasing
 
-Rebasing is used to change the signatories that are responsible for maintaining consensus.
+Rebasing is used to change the signatories that are responsible for maintaining consensus. This is done by introducing special blocks that suggest new signatories. The existing signatories approve this suggestion by committing these special blocks in the usual way. After commitment, the new signatories become responsible.
 
-**Block kinds**
+**Base blocks**
 
-There are three kinds of blocks: standard blocks, rebase blocks, and base blocks. All block headers must reference the latest base block, and the genesis block must be a base block.
+Base blocks define the signatories that are responsible for proposing, prevoting, and precommitting blocks up to, and including, the next base block. All blocks must reference the most recently committed base block. Base blocks themselves reference the previously committed base block. This makes it easy to lookup which signatories should be proposing, prevoting, and precommitting at any given height.
 
-*Standard blocks* do not define signatories in their headers. They contain transactions, the previous state, and an execution plan. The parent block of a standard block must not be a rebase block.
+- Base blocks must reference a rebase block as their parent,
+- must define the same set of signatories in their header (as defined in the header of their parent),
+- must include the previous state,
+- must not include transactions, and
+- must not include an execution plan.
 
-*Rebase blocks* define signatories in their headers. These signatories are considered proposals for who should become responsible for maintaining consensus. They contain transactions, the previous state, and an execution plan. The parent block of a rebase block must be standard block.
+The genesis block is a base block with no reference to a parent block, no reference to a previously committed base block, and it is assumed to be finalised. 
 
-*Base blocks* define the same signatories in their headers as the previous rebase block. Base block finalise the signatories proposed by the previous rebase block and, after commitment, the new signatories become responsible for maintaining consensus on all future blocks up to, and including, the next base block. The parent block of a base block must be a rebase block (with the exception of the genesis block).
+**Rebase blocks**
 
-**Rules**
+Rebase blocks are used to suggest that the blockchain rebases to a new set of signatories. Committing the rebase block implies that all of the current signatories approve of the suggestion, and the next block will be a base block. The existence of the base block is required to finalise any new state produced by the rebase block.
 
-The genesis block:
+- Rebase blocks must reference a standard block as their parent,
+- must define some set of signatories in their header,
+- must include the previous state,
+- can include transactions, and
+- can include an execution plan.
 
-- is always finalised,
-- must be a base block,
-- must have an empty list of transactions, an empty plan, and an empty state,
-- must have a set of `3F+1` signatories in its header,
-- must reference `0x0000000000000000000000000000000000000000000000000000000000000000` as the parent block hash, and
-- must reference `0x0000000000000000000000000000000000000000000000000000000000000000` as the base block hash.
+**Standard blocks**
 
-The `N`-th base block:
-
-- must be a base block,
-- must have an empty list of transactions, and an empty plan,
-- must have the set of `3F+1` signatories in its header identical to its parent block,
-- must reference a rebase block as the parent block hash, and
-- must reference the `N-1`th base block as the base block hash.
-
-The `M`-th rebase block:
-
-- must be a rebase block,
-- must have the set of `3F+1` signatories in its header, and
-- must reference a standard block as the parent block hash.
+- Standard blocks must not define a set of signatories in their header,
+- must include the previous state,
+- can include transactions, and
+- can include an execution plan.
