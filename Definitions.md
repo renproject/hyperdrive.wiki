@@ -88,5 +88,3 @@ computeHash header txs plan prevState =
 A signatory is a participant in the consensus algorithm that is authorised to propose, prevote, and precommit to messages that are broadcast throughout the various consensus rounds. It is assumed that the number of adversaries is less than, or equal to, `F` when there are `3F+1` signatories. Signatories are identified by a `sha256` hash of their ECDSA public key.
 
 Block headers can suggest a set of signatories that is responsible for consensus on all future blocks (until a new set is suggested and committed). This is called [rebasing](https://github.com/renproject/hyperdrive/wiki/Consensus).
-
-**Message**
