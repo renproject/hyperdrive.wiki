@@ -82,8 +82,10 @@ The block `hash` is computed as:
 ```haskell
 computeHash :: (Header h, Tx t, Plan p, State s) => h -> [t] -> p -> s 
 computeHash header txs plan prevState =
-  sha256 (printf "BlockHash(Header=%s,Txs=%s,Plan=%s,State=%s")" (show header) (show txs) (show plan) (show prevState))
+  sha256 (printf "BlockHash(Header=%s,Txs=%s,Plan=%s,State=%s)" (show header) (show txs) (show plan) (show prevState))
 ```
+
+where all bytes are encoded using base64 encoding (without padding). 
 
 **Signatory**
 
