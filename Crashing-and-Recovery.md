@@ -1,0 +1,1 @@
+It is important for consensus that replicas do not revert to a bad state during an unexpected crash.
