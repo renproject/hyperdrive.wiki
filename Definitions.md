@@ -64,6 +64,26 @@ Finality is defined as the moment at which the application-specific state is kno
 
 **Block**
 
+Blocks are the unit of consensus. They are used to achieve consensus on application-data such as transactions, plans, and states. Blocks are also used to achieve consensus on consensus-specific data such as the currently active signatories.
+
+```haskell
+class Block b where
+  hash :: b -> [Byte]
+  header :: (Header h) => b -> h
+  txs :: (Tx t) => b -> [t]
+  plan :: (Plan p) => b -> p
+  prevState :: (State s) => b -> s
+```
+
+All of the consensus-specific data is stored inside the `header`. The block `hash` is then inferred from the `header`, `txs`, `plan`, and `prevState`.
+
+The block `hash` is computed as:
+
+```haskell
+computeHash :: (Header h, Tx t, Plan p, State s) => h -> [t] -> p -> s 
+computeHash header txs plan prevState = sha256("BlockHash(Header={header},Txs={txs},Plan={plan},State={prevState})")
+```
+
 **Signatory**
 
 **Message**
