@@ -4,4 +4,3 @@
 - [**Execution**](Execution)
 - [**Networking**](Networking)
 - [**Crashing and Recovery**](Crashing+and+Recovery)
-- [**Architecture**](Architecture)
