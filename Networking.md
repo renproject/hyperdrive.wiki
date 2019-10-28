@@ -1,0 +1,1 @@
+Hyperdrive exposes a simple networking interface that must be implemented by the user.
