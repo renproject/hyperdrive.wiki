@@ -75,9 +75,7 @@ class Block b where
   prevState :: (State s) => b -> s
 ```
 
-All of the consensus-specific data is stored inside the `header`. The block `hash` is then inferred from the `header`, `txs`, `plan`, and `prevState`.
-
-The block `hash` is computed as:
+All of the consensus-specific data is stored inside the `header`. The block `hash` is inferred from the `header`, `txs`, `plan`, and `prevState` (encoding bytes using a base64 encoding without padding):
 
 ```haskell
 computeHash :: (Header h, Tx t, Plan p, State s) => h -> [t] -> p -> s 
@@ -85,8 +83,10 @@ computeHash header txs plan prevState =
   sha256 (printf "BlockHash(Header=%s,Txs=%s,Plan=%s,State=%s)" (show header) (show txs) (show plan) (show prevState))
 ```
 
-where all bytes are encoded using base64 encoding (without padding). 
-
 **Signatory**
+
+A signatory is a participant in the consensus algorithm that is authorised to propose, prevote, and precommit to messages that are broadcast throughout the various consensus rounds. It is assumed that the number of adversaries is less than, or equal to, `F` when there are `3F+1` signatories. Signatories are identified by a `sha256` hash of their ECDSA public key.
+
+Block headers can suggest a set of signatories that is responsible for consensus on all future blocks (until a new set is suggested and committed). This is called [rebasing](https://github.com/renproject/hyperdrive/wiki/Consensus).
 
 **Message**
