@@ -1,5 +1,3 @@
-It is important for consensus that replicas do not revert to a bad state during an unexpected crash.
-
 The Tendermint consensus algorithm can make guarantee safety and liveliness with up to `F` adversaries that can behave arbitrarily, including becoming unresponsive. However, these are theoretical properties are guaranteed by assuming the existence of `2F+1` honest participants. These honest participants will avoid certain behaviours (e.g. prevoting for different blocks in the same height/round), and will be online (e.g. send messages and respond to messages).
 
 In reality, software crashes, hardware failures, and network partitions are inevitable and can corrupt the state of an honest participants. Hyperdrive is designed (and tested) to ensure that honest participants will still behave correctly even in the face of arbitrary crashes.
