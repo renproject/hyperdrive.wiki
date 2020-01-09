@@ -4,6 +4,14 @@ Consensus follows the algorithm described by ["the latest gossip on BFT consensu
 
 ![Tendermint consensus algorithm](./assets/consensus.png)
 
+At every height (and every round in that height) in the blockchain, a proposer is selected by some proposing schedule (Hyperdrive comes with a simple round-robin schedule). The proposer must **propose** a valid `block` before the proposing timeout.
+
+Every replica is waiting to receive the propose. If they see an invalid proposal, or they do not see a proposal before their proposing timeout, the replica will **prevote** for `nil`. Otherwise, they will **prevote** for the proposed `block` that they received.
+
+After prevoting, replicas wait to receive prevotes from all of the other replicas. After receiving 2/3rds of prevotes, they start their prevoting timer. If they see 2/3rds+ prevotes for the same `block`, they will **precommit** to that `block`. Otherwise, when the timer runs out, they will **precommit** for `nil`.
+
+After precommitting, replicas wait to receive precommits from all of the other replicas. After receiving 2/3rds of precommits, they start their precommitting timer. If they see 2/3rds+ precommits for the same `block`, they will **commit** to that `block` and consensus is finished for this height. The height increases, and the process begins again. Otherwise, when the timer runs out, they will not **commit** to anything and instead increase the round and the process begins again.
+
 ## Fast Forwarding
 
 The algorithm described by ["the latest gossip on BFT consensus"](https://arxiv.org/pdf/1807.04938.pdf) assumes that process will eventually see all messages. This allows the algorithm to restrict its cases to messages that are bound for the `H_p` (the current of the honest process). However, this is not true in practice, since honest processes may find themselves crashing unexpectedly, or on the wrong side of a network partition.
