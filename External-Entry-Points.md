@@ -4,11 +4,17 @@ Hyperdrive uses this pattern of input/output points to communicate between packa
 
 ## Behaviour
 
+| Package | Interface | Func | Point | Description |
+|---------|-----------|------|-------|-------------|
+| `hyperdrive` | `Hyperdrive` | `New` | input | |
+| `hyperdrive` | `Hyperdrive` | `Start` | input | |
+| `hyperdrive` | `Hyperdrive` | `Rebase` | input | |
+
 | Package | Interface | Point | Description |
 |---------|-----------|-------|-------------|
-| `hyperdrive` | `BlockIterator` | output | Implementing the `BlockIterator` allows the external package user to control the building of a proposed `Block`. Hyperdrive calls out to this `interface` whenever it needs to propose a `Block`. |
-| `hyperdrive` | `Validator` | output | Implementing the `Validator` allows the external package user to control the validation of a proposed `Block`. Hyperdrive calls out to this `interface` whenever it needs to validate a `Block`. This is a necessary part of allowing the external package user to implement `BlockIterator`.
-| `hyperdrive` | `Observer` | output | Implementing the `Observer` allows the external package user to respond to interesting consensus events. Hyperdrive calls out to this `interface` whenever an interesting consensus event occurs (for example, when a `Block` is committed). |
+| `hyperdrive` | `BlockIterator` | output | Implementing `BlockIterator` allows the external package user to control the building of a proposed `Block`. Hyperdrive calls out to this `interface` whenever it needs to propose a `Block`. |
+| `hyperdrive` | `Validator` | output | Implementing `Validator` allows the external package user to control the validation of a proposed `Block`. Hyperdrive calls out to this `interface` whenever it needs to validate a `Block`. The existence of this `interface` is necessary, given that the external package user is able to implement `BlockIterator`. |
+| `hyperdrive` | `Observer` | output | Implementing `Observer` allows the external package user to react to interesting consensus events. Hyperdrive calls out to this `interface` whenever an interesting consensus event is triggered (for example, when a `Block` is committed). |
 
 ## Networking
 
@@ -21,5 +27,6 @@ Hyperdrive uses this pattern of input/output points to communicate between packa
 
 | Package | Interface | Point | Description |
 |---------|-----------|-------|-------------|
-| `hyperdrive` | `ProcessStorage` | output | |
-| `hyperdrive` | `BlockStorage` | output | |
+| `hyperdrive` | `ProcessStorage` | output | Implementing `ProcessStorage` allows the external package user to define the storage driver for `hyperdrive.ProcessState`. The external package user is expected to use the JSON/binary (un)marshaling functionality available on most Hyperdrive types to save/restore data to/from the disk. In practice, an implementation that abstracts over [`kv`](https://github.com/renproject/kv) is used. |
+| `hyperdrive` | `BlockStorage` | output | Implementing `BlockStorage` allows the external package user to define the storage driver for `hyperdrive.Blocks`. This `interface` is directly aware of the specific `hyperdrive.Shard` that is begin used, but it is expected to return `Blockchain` implementations (defined by the external package user) that are unaware of the existence of `hyperdrive.Shards`. |
+| `hyperdrive` | `Blockchain` | output | In practice, an implementation that abstracts over [`kv`](https://github.com/renproject/kv) is used. |
