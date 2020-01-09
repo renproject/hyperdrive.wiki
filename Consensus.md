@@ -4,13 +4,13 @@ Consensus follows the algorithm described by ["the latest gossip on BFT consensu
 
 ![Tendermint consensus algorithm](./assets/consensus.png)
 
-At every height (and every round in that height) in the blockchain, a proposer is selected by some proposing schedule (Hyperdrive comes with a simple round-robin schedule). The proposer must **propose** a valid `block` before the proposing timeout.
+At every height (and every round in that height), a proposer is selected by an agreed proposers schedule (Hyperdrive comes with a simple round-robin schedule). The selected proposer must **propose** a valid `block` before the proposing timeout.
 
-Every replica is waiting to receive the propose. If they see an invalid proposal, or they do not see a proposal before their proposing timeout, the replica will **prevote** for `nil`. Otherwise, they will **prevote** for the proposed `block` that they received.
+Every replica waits to receive the propose. If they see a proposal for a valid `block`, before their proposing timeout, they will **prevote** for the proposed `block`. Otherwise, the replica will **prevote** for `nil`.
 
-After prevoting, replicas wait to receive prevotes from all of the other replicas. After receiving 2/3rds of prevotes, they start their prevoting timer. If they see 2/3rds+ prevotes for the same `block`, they will **precommit** to that `block`. Otherwise, when the timer runs out, they will **precommit** for `nil`.
+After prevoting, replicas wait to receive prevotes from all of the other replicas. After receiving 2/3rds of prevotes, they begin their prevoting timeout. If they see 2/3rd+ prevotes for the same `block`, before their prevoting timeout, they will **precommit** to that `block`. Otherwise, they will **precommit** for `nil`.
 
-After precommitting, replicas wait to receive precommits from all of the other replicas. After receiving 2/3rds of precommits, they start their precommitting timer. If they see 2/3rds+ precommits for the same `block`, they will **commit** to that `block` and consensus is finished for this height. The height increases, and the process begins again. Otherwise, when the timer runs out, they will not **commit** to anything and instead increase the round and the process begins again.
+After precommitting, replicas wait to receive precommits from all of the other replicas. After receiving 2/3rds of precommits, they start their precommitting timeout. If they see 2/3rd+ precommits for the same `block`, before their precommitting timeout, they will **commit** to that `block` and consensus is finished for this height and the process begins again for the next height. Otherwise, they will not **commit** to anything, increase the round, and the process begins again for the same height.
 
 ## Fast Forwarding
 
