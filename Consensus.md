@@ -2,7 +2,7 @@ Consensus follows the algorithm described by ["the latest gossip on BFT consensu
 
 ## Proposals, Prevotes, and Precommits
 
-
+![Tendermint consensus algorithm](./assets/consensus.png)
 
 ## Fast Forwarding
 
