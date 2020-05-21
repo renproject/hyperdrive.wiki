@@ -55,7 +55,9 @@ Base blocks define the signatories that are responsible for proposing, prevoting
 - must not include transactions, and
 - must not include an execution plan.
 
-The genesis block is a base block with no reference to a parent block, no reference to a previously committed base block, and it is assumed to be finalised. 
+The genesis block is a base block with no reference to a parent block, no reference to a previously committed base block, and it is assumed to be finalised.
+
+Hyperdrive assumes that all proposals for base blocks will eventually be seen. In practice, this can be implemented at as part of the network implementation, where the broadcaster will persist base proposals until it successfully sends them, or it can be implemented as a separate synchronisation mechanism, where nodes periodically request the latest base proposals from each other, or will request base proposals that they have missed (whenever they see a reference to one that they do not have).
 
 **Rebase blocks**
 
@@ -66,6 +68,8 @@ Rebase blocks are used to suggest that the blockchain rebases to a new set of si
 - must include the previous state,
 - can include transactions, and
 - can include an execution plan.
+
+Hyperdrive assumes that all proposals for rebase blocks will eventually be seen. In practice, this can be implemented at as part of the network implementation, where the broadcaster will persist rebase proposals until it successfully sends them, or it can be implemented as a separate synchronisation mechanism, where nodes periodically request the latest rebase proposals from each other, or will request rebase proposals that they have missed (whenever they see a reference to one that they do not have).
 
 **Standard blocks**
 
