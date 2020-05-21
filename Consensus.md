@@ -57,7 +57,7 @@ Base blocks define the signatories that are responsible for proposing, prevoting
 
 The genesis block is a base block with no reference to a parent block, no reference to a previously committed base block, and it is assumed to be finalised.
 
-Hyperdrive assumes that all commitments to base blocks will eventually be seen. In practice, this can be implemented at as part of the broadcaster, where the broadcaster will persist proposals that contain base blocks as part of their "latest commit", or it can be implemented as a separate resynchronisation mechanism, where nodes explicitly request missing base blocks from each other.
+Hyperdrive assumes that all commitments to base blocks will eventually be seen. In practice, this can be implemented at as part of the broadcaster, where the broadcaster will persist proposals and precommits for base blocks until they are sent, or it can be implemented as a separate resynchronisation mechanism, where nodes explicitly request missing base blocks from each other (by requesting the proposal and precommits for the missing base block, or some other proof that the base block was committed).
 
 **Rebase blocks**
 
